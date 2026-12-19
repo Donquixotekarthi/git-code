@@ -98,3 +98,12 @@ Project owner: Pending confirmation.
 Phase 00 final sign-off: Pending.
 
 End of Phase 00 Completion Report.
+## Branch Protection Audit — 20 December 2026
+
+- Target branch: `main`
+- Repository visibility: Private
+- Classic branch protection configuration: Reviewed.
+- GitHub warning: Rules will not be enforced for this private repository under the current plan.
+- Server-side branch protection: Not enforced.
+- Workaround: Follow the documented development-branch workflow and avoid direct commits to `main`.
+- Audit result: Limitation identified and documented; enforcement remains outstanding.
