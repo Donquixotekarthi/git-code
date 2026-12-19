@@ -202,5 +202,40 @@ Phase 00 is ready for completion review when:
 - [ ] Security rules are established.
 - [ ] Phase management rules are documented.
 - [ ] Completion criteria are established.
+12. Project Authority and Responsibilities
+
+The project owner retains final authority over:
+
+- Project direction and scope.
+- Architecture approval.
+- Budget and infrastructure decisions.
+- Security policies.
+- Phase completion approval.
+- Major technology changes.
+
+Technical responsibilities may be delegated, but final project approval remains with the project owner.
+
+13. Governance Change Control
+
+Any major change to the project must:
+
+1. Have a documented reason.
+2. Identify affected components.
+3. Evaluate technical and resource implications.
+4. Be recorded in PROJECT_DECISIONS.md.
+5. Receive project-owner approval before implementation.
+
+Minor corrections that do not change project direction may be made through the normal Git workflow.
+
+14. Governance Review
+
+Governance documents must be reviewed:
+
+- At the beginning of a major development stage.
+- When significant architectural changes occur.
+- When security or budget constraints change.
+- When project risks materially change.
+
+Every review must record its findings and outstanding issues.
 
 End of Phase 00 Foundation Document.
