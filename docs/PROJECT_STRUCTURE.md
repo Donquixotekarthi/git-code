@@ -1,200 +1,196 @@
-Git Code — Project Structure
+# Git Code — Project Structure
 
-1. Purpose
+**Document version:** 2.0
+**Project:** Git Code
+**Status:** Approved planned structure; implementation is incremental.
 
-Define the planned repository organization for the Git Code project.
+## 1. Purpose
 
-This is a proposed structure. Directories will be created when their corresponding implementation phases begin.
+Define the repository organization, directory responsibilities and technical ownership model for Git Code.
 
-2. Planned Repository Layout
+The repository contains the original AI model, Android application, coding-agent engine, research subsystem, datasets, tests and project documentation.
 
-GIT-CODE/
-│
+## 2. Repository Layout
+
+```text
+Git Code/
 ├── README.md
-├── LICENSE
 ├── .gitignore
-│
+├── LICENSE                  # To be added when licensing is decided
 ├── docs/
 │   ├── PHASE_00_Foundation_and_Governance.md
+│   ├── PHASE_00_COMPLETION_REPORT.md
 │   ├── PROJECT_DECISIONS.md
 │   ├── PROJECT_RISK_REGISTER.md
-│   └── PROJECT_STRUCTURE.md
-│
+│   ├── PROJECT_SCOPE.md
+│   ├── PROJECT_STRUCTURE.md
+│   ├── GIT_WORKFLOW_AND_BRANCH_POLICY.md
+│   ├── TECHNOLOGY_STACK.md
+│   └── QUALITY_STANDARDS.md
 ├── app/
 │   ├── android/
 │   ├── core/
 │   ├── ui/
 │   └── integration/
-│
 ├── model/
 │   ├── tokenizer/
 │   ├── architecture/
 │   ├── training/
 │   ├── evaluation/
 │   └── checkpoints/
-│
 ├── agent/
 │   ├── engine/
 │   ├── tools/
 │   ├── repository/
 │   ├── memory/
 │   └── security/
-│
 ├── evolve/
 │   ├── experiments/
 │   ├── evaluation/
 │   └── reports/
-│
 ├── datasets/
 │   ├── raw/
 │   ├── processed/
 │   └── manifests/
-│
 ├── tests/
+│   ├── environment/
 │   ├── model/
 │   ├── app/
 │   └── agent/
-│
 ├── scripts/
-│
 └── reports/
+```
 
-3. Directory Responsibilities
+This is the planned repository organization. Directories and components are implemented incrementally.
 
-app/
+## 3. Directory Responsibilities
 
-Contains the Android application and its shared application components.
+| Directory | Responsibility |
+|---|---|
+| `docs/` | Specifications, decisions and phase records |
+| `app/` | Android application |
+| `app/android/` | Android platform implementation |
+| `app/core/` | Shared application logic |
+| `app/ui/` | Screens and user interactions |
+| `app/integration/` | AI service integration |
+| `model/` | Original AI model |
+| `model/tokenizer/` | Tokenizer and vocabulary |
+| `model/architecture/` | Neural network implementation |
+| `model/training/` | Training pipelines |
+| `model/evaluation/` | Model evaluation |
+| `model/checkpoints/` | Model checkpoint organization |
+| `agent/` | Coding-agent system |
+| `agent/engine/` | Agent execution and orchestration |
+| `agent/tools/` | Controlled tool execution |
+| `agent/repository/` | Repository understanding |
+| `agent/memory/` | Context and retrieval |
+| `agent/security/` | Permissions and safeguards |
+| `evolve/` | Controlled improvement research |
+| `evolve/experiments/` | Experiment definitions |
+| `evolve/evaluation/` | Experiment comparisons |
+| `evolve/reports/` | Research findings |
+| `datasets/` | Dataset organization |
+| `datasets/raw/` | Original datasets |
+| `datasets/processed/` | Processed datasets |
+| `datasets/manifests/` | Dataset metadata and provenance |
+| `tests/` | Project testing |
+| `tests/environment/` | Environment smoke tests |
+| `tests/model/` | Model tests |
+| `tests/app/` | Application tests |
+| `tests/agent/` | Agent tests |
+| `scripts/` | Setup and automation scripts |
+| `reports/` | Project progress and completion reports |
 
-model/
+## 4. Directory Ownership and Accountability
 
-Contains the original AI model implementation, tokenizer, training pipeline, evaluation and checkpoints.
+Every directory has a designated functional owner responsible for its technical quality, documentation, testing and maintenance.
 
-agent/
+### 4.1 Ownership Table
 
-Contains coding-agent logic, tools, repository understanding, memory and security controls.
+| Directory | Responsible Owner |
+|---|---|
+| Project root | Project Governance |
+| `docs/` | Documentation and Governance |
+| `app/` | Android Application Engineering |
+| `app/android/` | Android Engineering |
+| `app/core/` | Application Architecture |
+| `app/ui/` | UI Engineering |
+| `app/integration/` | Integration Engineering |
+| `model/` | AI Model Engineering |
+| `model/tokenizer/` | Tokenizer Engineering |
+| `model/architecture/` | Model Architecture Engineering |
+| `model/training/` | Model Training Engineering |
+| `model/evaluation/` | Model Evaluation Engineering |
+| `model/checkpoints/` | Model Operations |
+| `agent/` | AI Agent Engineering |
+| `agent/engine/` | Agent Runtime Engineering |
+| `agent/tools/` | Tool Integration Engineering |
+| `agent/repository/` | Repository Intelligence Engineering |
+| `agent/memory/` | Context and Memory Engineering |
+| `agent/security/` | Security Engineering |
+| `evolve/` | AI Research Engineering |
+| `evolve/experiments/` | Experiment Engineering |
+| `evolve/evaluation/` | Research Evaluation |
+| `evolve/reports/` | Research Documentation |
+| `datasets/` | Data Engineering |
+| `datasets/raw/` | Data Acquisition |
+| `datasets/processed/` | Data Processing |
+| `datasets/manifests/` | Data Governance |
+| `tests/` | Quality Assurance |
+| `tests/environment/` | Development Infrastructure Testing |
+| `tests/model/` | Model Testing |
+| `tests/app/` | Application Testing |
+| `tests/agent/` | Agent Testing |
+| `scripts/` | Developer Infrastructure |
+| `reports/` | Project Reporting |
 
-evolve/
+### 4.2 Ownership Rules
 
-Contains controlled self-improvement research and experiments.
+1. Each directory has one primary accountable technical owner.
+2. Other contributors may assist the primary owner.
+3. Changes affecting multiple directories require coordination.
+4. Security changes require security review.
+5. Model training changes require reproducibility and evaluation review.
+6. No owner may bypass project-wide security policies.
+7. Ownership changes must be recorded in `PROJECT_DECISIONS.md`.
+8. Owners are responsible for relevant documentation and tests.
 
-datasets/
+### 4.3 Current Functional Assignments
 
-Contains dataset organization and manifests. Large datasets may be stored separately.
+- Project Owner: User — final project authority and approval.
+- AI Engineering — model development.
+- Android Engineering — application development.
+- Agent Engineering — coding-agent development.
+- Security Engineering — security architecture.
+- Quality Assurance — testing and verification.
+- Documentation and Governance — project records.
 
-tests/
+These are functional responsibilities, not claims that separate employees or teams currently exist.
 
-Contains automated and manual verification tests.
+### 4.4 Accountability
 
-scripts/
+The project owner retains final authority over project scope, budget, security policy and phase completion.
 
-Contains development, setup and maintenance scripts.
+Technical ownership does not authorize destructive changes or bypass approval requirements.
 
-reports/
-
-Contains project reports and development summaries.
-
-docs/
-
-Contains project specifications, decisions, phase documentation and technical records.
-
-4. Directory Ownership and Accountability
-
-Every directory has a designated technical owner responsible for its architecture, implementation quality, documentation, testing, and maintenance.
-
-4.1 Ownership Table
-
-Directory| Responsible Owner| Main Responsibility
-"/" (Project Root)| Project Governance| Overall repository organization and project-wide configuration
-"docs/"| Documentation and Governance| Technical documentation, decisions, specifications and phase records
-"app/"| Android Application Engineering| Android application architecture and application functionality
-"app/android/"| Android Engineering| Android platform implementation
-"app/core/"| Application Architecture| Shared application logic and core services
-"app/ui/"| UI Engineering| Screens, components and user interactions
-"app/integration/"| Integration Engineering| Communication between the application and AI services
-"model/"| AI Model Engineering| Original AI model implementation and training
-"model/tokenizer/"| Tokenizer Engineering| Tokenizer implementation and vocabulary management
-"model/architecture/"| Model Architecture Engineering| Neural network architecture and model implementation
-"model/training/"| Model Training Engineering| Training pipelines, configurations and optimization
-"model/evaluation/"| Model Evaluation Engineering| Model benchmarks, validation and capability evaluation
-"model/checkpoints/"| Model Operations| Model checkpoint organization and recovery
-"agent/"| AI Agent Engineering| Coding-agent architecture and orchestration
-"agent/engine/"| Agent Runtime Engineering| Agent execution loop and task management
-"agent/tools/"| Tool Integration Engineering| Tool definitions and controlled tool execution
-"agent/repository/"| Repository Intelligence Engineering| Repository indexing, navigation and code understanding
-"agent/memory/"| Context and Memory Engineering| Context management and retrieval
-"agent/security/"| Security Engineering| Permissions, sandboxing and execution safeguards
-"evolve/"| AI Research Engineering| Controlled model and agent improvement experiments
-"evolve/experiments/"| Experiment Engineering| Experiment definitions and execution
-"evolve/evaluation/"| Research Evaluation| Experiment evaluation and comparisons
-"evolve/reports/"| Research Documentation| Research findings and experiment reports
-"datasets/"| Data Engineering| Dataset acquisition, processing, validation and manifests
-"datasets/raw/"| Data Acquisition| Original dataset organization
-"datasets/processed/"| Data Processing| Cleaned and transformed datasets
-"datasets/manifests/"| Data Governance| Dataset metadata, provenance and licensing records
-"tests/"| Quality Assurance| Cross-project testing strategy and test organization
-"tests/model/"| Model Testing| Model correctness and training tests
-"tests/app/"| Application Testing| Application functionality and UI tests
-"tests/agent/"| Agent Testing| Agent behavior, tool execution and security tests
-"scripts/"| Developer Infrastructure| Setup, automation and maintenance scripts
-"reports/"| Project Reporting| Project-wide progress, validation and completion reports
-
-4.2 Ownership Rules
-
-1. Each directory must have one primary accountable technical owner.
-2. Other engineering roles may contribute, but the primary owner remains accountable.
-3. Changes affecting multiple directories require coordination between their owners.
-4. Security-related changes require review by the Security Engineering owner.
-5. Model training changes must be reviewed against reproducibility and evaluation requirements.
-6. No owner may bypass project-wide security and approval policies.
-7. Ownership changes must be recorded in "PROJECT_DECISIONS.md".
-8. A directory owner is responsible for maintaining relevant documentation and tests.
-
-4.3 Current Ownership Assignment
-
-During the initial development period:
-
-- Project Owner: User — final project decisions and approval.
-- AI Engineering: AI model design and implementation responsibilities.
-- Android Engineering: Application development responsibilities.
-- Agent Engineering: Coding-agent implementation responsibilities.
-- Security Engineering: Security architecture and safeguards.
-- Quality Assurance: Testing and verification.
-- Documentation and Governance: Project records and phase documentation.
-
-These are functional responsibilities, not claims that separate engineering teams or employees currently exist.
-
-4.4 Accountability Principle
-
-The project owner retains final authority over scope, budget, security policy and phase completion.
-
-Technical ownership does not grant permission to make destructive changes or bypass approval requirements.
-
-5. Implementation Status
-
-Status: Ownership model defined; actual implementation remains pending.
-
-Document version: 1.1
-Project: Git Code
-
-4. Organization Rules
+## 5. Organization Rules
 
 1. Keep model, application and agent components modular.
-2. Do not place secrets or API keys in version control.
-3. Do not commit large datasets or model checkpoints without reviewing repository limits.
+2. Never commit secrets or API keys.
+3. Review repository limits before committing large datasets or model checkpoints.
 4. Keep generated files separate from source files.
 5. Document major architectural changes.
 6. Update this document when the approved repository structure changes.
+7. Keep test files in their corresponding test directories.
+8. Preserve reproducibility records for model experiments.
 
-5. Implementation Status
+## 6. Implementation Status
 
-Status: Planned structure.
+**Status:** Repository structure and ownership model documented. Initial directory skeleton created.
 
-The directories and components are not considered implemented merely because they appear in this document.
+The existence of a directory or ownership assignment does not prove that its software components have been implemented.
 
-Document version: 1.0
-Project: Git Code
+The environment smoke test currently exists under `tests/environment/`. Other implementation and testing work remains subject to its respective development phases.
 
-
-Save the file and reply **Done**.
-
-Next we'll establish the development workflow and version-control rules. 🚀
+**Document version:** 2.0
+**Project:** Git Code
