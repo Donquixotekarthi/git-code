@@ -1,0 +1,101 @@
+{
+  "config_version": 1,
+  "dataset_id": "git-code-corpus",
+  "dataset_version": "0.1.0",
+  "name": "Git Code Initial Training Corpus",
+  "scope": "coding_focused",
+  "supported_content_types": [
+    "source_code",
+    "documentation",
+    "plain_text",
+    "structured_data"
+  ],
+  "supported_programming_languages": [
+    "bash",
+    "c",
+    "cpp",
+    "csharp",
+    "css",
+    "go",
+    "html",
+    "java",
+    "javascript",
+    "json",
+    "kotlin",
+    "markdown",
+    "python",
+    "ruby",
+    "rust",
+    "sql",
+    "swift",
+    "toml",
+    "typescript",
+    "xml",
+    "yaml"
+  ],
+  "supported_content_languages": [
+    "ar",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hi",
+    "ja",
+    "ko",
+    "pt",
+    "ru",
+    "ta",
+    "zh"
+  ],
+  "training_categories": [
+    "code",
+    "instruction",
+    "reasoning",
+    "mathematics",
+    "technical_knowledge"
+  ],
+  "training_objectives": [
+    "causal_language_modeling",
+    "code_completion",
+    "code_generation",
+    "code_explanation",
+    "instruction_tuning"
+  ],
+  "quality_states": [
+    "pending",
+    "passed",
+    "rejected",
+    "quarantined"
+  ],
+  "provenance_requirements": {
+    "required_fields": [
+      "source_id",
+      "license_id",
+      "permission_status"
+    ],
+    "require_permission_decision_before_acquisition": true,
+    "reject_unpermitted_sources": true,
+    "require_attribution_when_permitted": false
+  },
+  "validation_policy": {
+    "require_content_hash": true,
+    "reject_empty_content": true,
+    "reject_unknown_fields": true,
+    "require_language_classification": false,
+    "require_programming_language_for_code": true
+  },
+  "processing_config": {
+    "pipeline_version": "0.1.0",
+    "default_encoding": "utf-8",
+    "preserve_raw_content": true,
+    "deterministic_serialization": true
+  },
+  "future_extensions": {
+    "planned_objectives": [
+      "multimodal_alignment",
+      "tool_use",
+      "long_context"
+    ],
+    "note": "Reserved metadata only; these capabilities are not implemented by Phase 02.01."
+  }
+}

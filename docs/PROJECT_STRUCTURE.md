@@ -17,6 +17,8 @@ Git Code/
 ├── README.md
 ├── .gitignore
 ├── LICENSE                  # To be added when licensing is decided
+├── configs/
+│   └── dataset_config.json
 ├── docs/
 │   ├── PHASE_00_Foundation_and_Governance.md
 │   ├── PHASE_00_COMPLETION_REPORT.md
@@ -49,10 +51,13 @@ Git Code/
 │   ├── evaluation/
 │   └── reports/
 ├── datasets/
+│   ├── __init__.py
+│   ├── schemas.py
 │   ├── raw/
 │   ├── processed/
 │   └── manifests/
 ├── tests/
+│   ├── datasets/
 │   ├── environment/
 │   ├── model/
 │   ├── app/
@@ -67,6 +72,7 @@ This is the planned repository organization. Directories and components are impl
 
 | Directory | Responsibility |
 |---|---|
+| `configs/` | Machine-readable project and dataset configuration |
 | `docs/` | Specifications, decisions and phase records |
 | `app/` | Android application |
 | `app/android/` | Android platform implementation |
@@ -89,11 +95,12 @@ This is the planned repository organization. Directories and components are impl
 | `evolve/experiments/` | Experiment definitions |
 | `evolve/evaluation/` | Experiment comparisons |
 | `evolve/reports/` | Research findings |
-| `datasets/` | Dataset organization |
+| `datasets/` | Dataset record schemas and dataset organization |
 | `datasets/raw/` | Original datasets |
 | `datasets/processed/` | Processed datasets |
 | `datasets/manifests/` | Dataset metadata and provenance |
 | `tests/` | Project testing |
+| `tests/datasets/` | Dataset schema, provenance and policy tests |
 | `tests/environment/` | Environment smoke tests |
 | `tests/model/` | Model tests |
 | `tests/app/` | Application tests |
@@ -132,11 +139,13 @@ Every directory has a designated functional owner responsible for its technical 
 | `evolve/experiments/` | Experiment Engineering |
 | `evolve/evaluation/` | Research Evaluation |
 | `evolve/reports/` | Research Documentation |
+| `configs/` | Project and Data Strategy Configuration |
 | `datasets/` | Data Engineering |
 | `datasets/raw/` | Data Acquisition |
 | `datasets/processed/` | Data Processing |
 | `datasets/manifests/` | Data Governance |
 | `tests/` | Quality Assurance |
+| `tests/datasets/` | Dataset Engineering Quality Assurance |
 | `tests/environment/` | Development Infrastructure Testing |
 | `tests/model/` | Model Testing |
 | `tests/app/` | Application Testing |
@@ -186,7 +195,7 @@ Technical ownership does not authorize destructive changes or bypass approval re
 
 ## 6. Implementation Status
 
-**Status:** Repository structure and ownership model documented. Initial directory skeleton created.
+**Status:** Repository structure and ownership model documented. Initial directory skeleton created. Phase 02.01 adds the first dataset schema package, dataset strategy configuration and schema tests under the approved `datasets/`, `configs/` and `tests/datasets/` locations.
 
 The existence of a directory or ownership assignment does not prove that its software components have been implemented.
 
