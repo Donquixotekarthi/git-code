@@ -1,6 +1,6 @@
 # Git Code — Project Structure
 
-**Document version:** 2.0
+**Document version:** 2.1
 **Project:** Git Code
 **Status:** Approved planned structure; implementation is incremental.
 
@@ -18,10 +18,14 @@ Git Code/
 ├── .gitignore
 ├── LICENSE                  # To be added when licensing is decided
 ├── configs/
-│   └── dataset_config.json
+│   ├── dataset_config.json
+│   └── source_discovery_config.json
 ├── docs/
 │   ├── PHASE_00_Foundation_and_Governance.md
 │   ├── PHASE_00_COMPLETION_REPORT.md
+│   ├── PHASE_01_Product_Requirements_and_Architecture.md
+│   ├── PHASE_02.01_DATA_STRATEGY.md
+│   ├── PHASE_02.02_SOURCE_DISCOVERY.md
 │   ├── PROJECT_DECISIONS.md
 │   ├── PROJECT_RISK_REGISTER.md
 │   ├── PROJECT_SCOPE.md
@@ -53,6 +57,14 @@ Git Code/
 ├── datasets/
 │   ├── __init__.py
 │   ├── schemas.py
+│   ├── discovery/
+│   │   ├── __init__.py
+│   │   ├── models.py
+│   │   ├── providers.py
+│   │   ├── service.py
+│   │   ├── registry.py
+│   │   ├── config.py
+│   │   └── cli.py
 │   ├── raw/
 │   ├── processed/
 │   └── manifests/
@@ -96,11 +108,12 @@ This is the planned repository organization. Directories and components are impl
 | `evolve/evaluation/` | Experiment comparisons |
 | `evolve/reports/` | Research findings |
 | `datasets/` | Dataset record schemas and dataset organization |
+| `datasets/discovery/` | Metadata-only candidate source discovery, provider adapters, filters and registry |
 | `datasets/raw/` | Original datasets |
 | `datasets/processed/` | Processed datasets |
-| `datasets/manifests/` | Dataset metadata and provenance |
+| `datasets/manifests/` | Dataset metadata, provenance and discovered-source registry |
 | `tests/` | Project testing |
-| `tests/datasets/` | Dataset schema, provenance and policy tests |
+| `tests/datasets/` | Dataset schema, source discovery, provenance and policy tests |
 | `tests/environment/` | Environment smoke tests |
 | `tests/model/` | Model tests |
 | `tests/app/` | Application tests |
@@ -139,8 +152,9 @@ Every directory has a designated functional owner responsible for its technical 
 | `evolve/experiments/` | Experiment Engineering |
 | `evolve/evaluation/` | Research Evaluation |
 | `evolve/reports/` | Research Documentation |
-| `configs/` | Project and Data Strategy Configuration |
+| `configs/` | Project, data strategy and source discovery configuration |
 | `datasets/` | Data Engineering |
+| `datasets/discovery/` | Source Discovery Engineering |
 | `datasets/raw/` | Data Acquisition |
 | `datasets/processed/` | Data Processing |
 | `datasets/manifests/` | Data Governance |
@@ -195,11 +209,11 @@ Technical ownership does not authorize destructive changes or bypass approval re
 
 ## 6. Implementation Status
 
-**Status:** Repository structure and ownership model documented. Initial directory skeleton created. Phase 02.01 adds the first dataset schema package, dataset strategy configuration and schema tests under the approved `datasets/`, `configs/` and `tests/datasets/` locations.
+**Status:** Repository structure and ownership model documented. Phase 02.01 adds the dataset schema package, dataset strategy configuration and schema tests. Phase 02.02 adds metadata-only source discovery providers, registry, configuration and tests under the approved `datasets/`, `configs/`, `docs/`, `reports/` and `tests/datasets/` locations.
 
 The existence of a directory or ownership assignment does not prove that its software components have been implemented.
 
 The environment smoke test currently exists under `tests/environment/`. Other implementation and testing work remains subject to its respective development phases.
 
-**Document version:** 2.0
+**Document version:** 2.1
 **Project:** Git Code

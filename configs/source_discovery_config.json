@@ -1,0 +1,23 @@
+{
+  "config_version": 1,
+  "default_provider": "github",
+  "default_limit": 20,
+  "maximum_limit": 50,
+  "request_timeout_seconds": 12,
+  "max_response_bytes": 2000000,
+  "registry_path": "datasets/manifests/source_registry.json",
+  "providers": {
+    "github": {
+      "enabled": true
+    },
+    "huggingface": {
+      "enabled": true
+    }
+  },
+  "scope_controls": {
+    "metadata_only": true,
+    "content_download_enabled": false,
+    "license_decisions_enabled": false,
+    "private_sources_enabled": false
+  }
+}

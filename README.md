@@ -31,11 +31,13 @@ Development Principles
 
 Project Status
 
-Current stage: Stage 0 — Project Governance and Research.
+Current development branch: `develop`.
 
-Current phase: Phase 00 — Foundation and Governance.
+Completed foundations: Phase 00 governance; Phase 01 model/provider interfaces and Byte-Level BPE tokenizer.
 
-Implementation status: In progress.
+Current phase: Phase 02 — Dataset Engineering.
+
+Current stage: 02.02 — Source Discovery (implementation in review; later Phase 02 stages have not started).
 
 Documentation
 
