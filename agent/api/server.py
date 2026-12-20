@@ -5,6 +5,13 @@ from urllib.parse import urlparse
 from agent.engine.orchestrator import AgentOrchestrator
 from agent.interfaces.model_interface import MockModel
 from agent.memory.task_store import TaskStore
+from agent.providers.errors import (
+    ModelGenerationError,
+    ModelUnavailableError,
+    UnknownProviderError,
+)
+from agent.providers.gitcode import GitCodeModelProvider
+from agent.providers.registry import create_provider
 
 
 store = TaskStore()
@@ -24,6 +31,15 @@ def task_to_dict(task):
             "created_at": task.response.created_at,
         } if task.response else None,
     }
+
+
+def configure_agent(env=None):
+    """Select the model provider (GITCODE_PROVIDER) and rebuild `agent`."""
+    global agent
+
+    provider = create_provider(env=env)
+    agent = AgentOrchestrator(provider, store)
+    return provider
 
 
 class GitCodeHandler(BaseHTTPRequestHandler):
@@ -98,6 +114,16 @@ class GitCodeHandler(BaseHTTPRequestHandler):
             return self.send_json(201, {
                 "task": task_to_dict(task)
             })
+        except ModelUnavailableError as error:
+            print("[Git Code API] Model unavailable:", error.__cause__ or error)
+            return self.send_json(503, {
+                "error": str(error)
+            })
+        except ModelGenerationError as error:
+            return self.send_json(500, {
+                "error": str(error),
+                "task_id": error.task_id,
+            })
         except Exception:
             return self.send_json(500, {
                 "error": "Task processing failed"
@@ -110,6 +136,19 @@ class GitCodeHandler(BaseHTTPRequestHandler):
 def main():
     host = "127.0.0.1"
     port = 8765
+
+    try:
+        provider = configure_agent()
+    except UnknownProviderError as error:
+        raise SystemExit(f"Git Code API: {error}")
+
+    print("Model provider:", type(provider).__name__)
+
+    if isinstance(provider, GitCodeModelProvider):
+        problem = provider.availability_problem()
+
+        if problem:
+            print(f"WARNING: {problem} Task requests will return HTTP 503.")
 
     server = ThreadingHTTPServer(
         (host, port),

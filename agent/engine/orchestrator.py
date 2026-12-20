@@ -6,6 +6,7 @@ from agent.interfaces.model_interface import (
     ModelInterface,
     ModelResponse,
 )
+from agent.providers.errors import ModelGenerationError
 
 
 @dataclass
@@ -38,16 +39,22 @@ class AgentOrchestrator:
         task.status = "processing"
 
         try:
-            task.response = self.model.generate(task.request)
-            task.status = "completed"
+            response = self.model.generate(task.request)
         except Exception:
             task.status = "failed"
             if self.task_store:
                 self.task_store.save_task(task)
             raise
 
+        task.response = response
+        succeeded = bool(getattr(response, "success", False))
+        task.status = "completed" if succeeded else "failed"
+
         if self.task_store:
             self.task_store.save_task(task)
+
+        if not succeeded:
+            raise ModelGenerationError(task.task_id)
 
         return task
 
