@@ -26,6 +26,7 @@ Git Code/
 │   ├── PHASE_01_Product_Requirements_and_Architecture.md
 │   ├── PHASE_02.01_DATA_STRATEGY.md
 │   ├── PHASE_02.02_SOURCE_DISCOVERY.md
+│   ├── PHASE_02.03_LICENSE_PROVENANCE.md
 │   ├── PROJECT_DECISIONS.md
 │   ├── PROJECT_RISK_REGISTER.md
 │   ├── PROJECT_SCOPE.md
@@ -62,6 +63,13 @@ Git Code/
 │   │   ├── models.py
 │   │   ├── providers.py
 │   │   ├── service.py
+│   │   ├── registry.py
+│   │   ├── config.py
+│   │   └── cli.py
+│   ├── governance/
+│   │   ├── __init__.py
+│   │   ├── models.py
+│   │   ├── checks.py
 │   │   ├── registry.py
 │   │   ├── config.py
 │   │   └── cli.py
@@ -109,6 +117,7 @@ This is the planned repository organization. Directories and components are impl
 | `evolve/reports/` | Research findings |
 | `datasets/` | Dataset record schemas and dataset organization |
 | `datasets/discovery/` | Metadata-only candidate source discovery, provider adapters, filters and registry |
+| `datasets/governance/` | Evidence records, license/provenance review, fail-closed source gate and compliance registry |
 | `datasets/raw/` | Original datasets |
 | `datasets/processed/` | Processed datasets |
 | `datasets/manifests/` | Dataset metadata, provenance and discovered-source registry |
@@ -209,7 +218,7 @@ Technical ownership does not authorize destructive changes or bypass approval re
 
 ## 6. Implementation Status
 
-**Status:** Repository structure and ownership model documented. Phase 02.01 adds the dataset schema package, dataset strategy configuration and schema tests. Phase 02.02 adds metadata-only source discovery providers, registry, configuration and tests under the approved `datasets/`, `configs/`, `docs/`, `reports/` and `tests/datasets/` locations.
+**Status:** Repository structure and ownership model documented. Phase 02.01 adds the dataset schema package, dataset strategy configuration and schema tests. Phase 02.02 adds metadata-only source discovery providers, registry, configuration and tests. Phase 02.03 adds evidence-bound license/provenance review records, a fail-closed gate, compliance registry and CLI. These components are implemented incrementally under the approved `datasets/`, `configs/`, `docs/`, `reports/` and `tests/datasets/` locations.
 
 The existence of a directory or ownership assignment does not prove that its software components have been implemented.
 

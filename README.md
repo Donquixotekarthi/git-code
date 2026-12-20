@@ -37,7 +37,7 @@ Completed foundations: Phase 00 governance; Phase 01 model/provider interfaces a
 
 Current phase: Phase 02 — Dataset Engineering.
 
-Current stage: 02.02 — Source Discovery (implementation in review; later Phase 02 stages have not started).
+Current stage: 02.03 — License & Provenance Checks (implementation in working-copy review; Termux verification and project-owner approval pending).
 
 Documentation
 

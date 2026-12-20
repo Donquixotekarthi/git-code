@@ -1,0 +1,19 @@
+{
+  "config_version": 1,
+  "discovery_registry_path": "datasets/manifests/source_registry.json",
+  "review_registry_path": "datasets/manifests/governance_reviews.json",
+  "policy": {
+    "policy_version": "1.0.0",
+    "require_source_revision": true,
+    "require_provenance_evidence": true,
+    "require_license_evidence": true,
+    "require_explicit_training_use": true,
+    "require_attribution_compliance": true,
+    "require_reviewer_identity": true,
+    "require_review_rationale": true,
+    "require_candidate_license_reconciliation": true,
+    "provenance_evidence_kinds": ["source_metadata", "source_revision", "dataset_card", "ownership_statement"],
+    "license_evidence_kinds": ["license_text", "license_metadata", "permission_grant", "public_domain_statement", "ownership_statement"],
+    "attribution_evidence_kinds": ["attribution_notice", "license_text"]
+  }
+}
