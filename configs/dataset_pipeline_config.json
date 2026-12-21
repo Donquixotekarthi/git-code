@@ -1,0 +1,17 @@
+{
+  "config_version": 1,
+  "pipeline_version": "1.0.0",
+  "dataset_id": "gitcode_corpus",
+  "raw_store_path": "datasets/raw",
+  "processed_path": "datasets/processed",
+  "manifests_path": "datasets/manifests",
+  "max_bytes_per_sample": 2000000,
+  "min_characters": 20,
+  "max_characters": 2000000,
+  "train_ratio": 0.9,
+  "validation_ratio": 0.05,
+  "test_ratio": 0.05,
+  "split_seed": "git-code-v1",
+  "split_group_by": "source_id",
+  "require_tokenized": true
+}

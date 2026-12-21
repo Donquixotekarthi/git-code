@@ -46,3 +46,6 @@ See the "docs/" directory for phase documentation and technical records.
 ---
 
 Git Code — Build independently. Verify everything. Evolve responsibly.
+## Dataset engineering pipeline (Phase 02)
+
+The dataset foundation and discovery/governance layers are in `datasets/`. The remaining Phase 02.04–02.13 processing pipeline is implemented in `datasets/pipeline/`; see `docs/PHASE_02.04-02.13_DATASET_PIPELINE.md` for the stage contracts, safeguards, limitations, and CLI usage. The acquisition service is fail-closed against the Phase 02.03 compliance evaluator.

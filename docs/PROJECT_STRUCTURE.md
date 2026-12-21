@@ -226,3 +226,10 @@ The environment smoke test currently exists under `tests/environment/`. Other im
 
 **Document version:** 2.1
 **Project:** Git Code
+
+### Dataset engineering pipeline (Phase 02.04–02.13)
+
+- `datasets/pipeline/` — permission-gated acquisition, immutable raw storage, conservative cleaning, quality/quarantine, deduplication, classification, BPE integration, group-aware splitting, validation, versioning, orchestration, and CLI.
+- `configs/dataset_pipeline_config.json` — strict, repository-relative processing and split configuration.
+- `tests/datasets/test_pipeline.py` — offline pipeline, governance-gate, storage, processing, tokenizer, split, validation, and versioning tests.
+- `reports/PHASE_02.04-02.13_COMPLETION_REPORT.md` — working-copy verification and acceptance limitations.
